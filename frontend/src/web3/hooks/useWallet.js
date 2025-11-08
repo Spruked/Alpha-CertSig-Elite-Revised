@@ -1,0 +1,1 @@
+// Placeholder for React hook managing wallet state

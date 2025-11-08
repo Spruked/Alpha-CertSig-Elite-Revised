@@ -1,0 +1,3 @@
+[submodule "alpha-mint-engine"]
+	path = alpha-mint-engine
+	url = https://github.com/Spruked/Alpha-CertSig-Elite-Revised.git

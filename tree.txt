@@ -1,0 +1,87 @@
+AlphaCertSigElite/
+├── backend/
+│   ├── app/
+│   │   ├── main.js                 # Express server with security middleware
+│   │   ├── main.py                 # FastAPI entrypoint (legacy)
+│   │   ├── api/                    # All API routes
+│   │   │   ├── mint.js             # NFT minting endpoints
+│   │   │   ├── mint.py             # /mint route logic (legacy)
+│   │   │   ├── export.js           # PDF/CSV generation
+│   │   │   ├── export.py           # PDF/CSV generation (legacy)
+│   │   │   ├── nft.js              # CRUD & query endpoints
+│   │   │   └── nft.py              # CRUD & query endpoints (legacy)
+│   │   ├── core/                   # Core utilities & constants
+│   │   │   ├── config.js
+│   │   │   ├── config.py           # Legacy config
+│   │   │   ├── logger.js
+│   │   │   └── logger.py           # Legacy logger
+│   │   ├── services/               # Minting logic, CertSig API, QR gen
+│   │   │   ├── mint_engine.js      # Blockchain minting logic
+│   │   │   ├── mint_engine.py      # Legacy minting logic
+│   │   │   ├── certsig_api.js
+│   │   │   ├── certsig_api.py      # Legacy CertSig API integration
+│   │   │   ├── metadata_builder.js # NFT metadata generation
+│   │   │   ├── metadata_builder.py # Legacy metadata builder
+│   │   │   ├── qr_generator.js     # QR code creation
+│   │   │   ├── qr_generator.py     # Legacy QR generator
+│   │   │   ├── iss_time.js         # ISS, Epoch, Julian time conversion
+│   │   │   ├── ipfs_upload.js      # IPFS upload logic
+│   │   │   └── unstoppable_domains.js # Web3 identity domain service
+│   │   ├── db/
+│   │   │   ├── mongo.js
+│   │   │   └── mongo.py            # Legacy MongoDB connection
+│   │   └── utils/                  # General purpose helpers
+│   │       ├── file_ops.js
+│   │       ├── file_ops.py         # Legacy file operations
+│   │       ├── export_utils.js
+│   │       └── export_utils.py     # Legacy export utilities
+│   ├── Dockerfile
+│   ├── package.json                # Node.js dependencies
+│   ├── requirements.txt            # Python dependencies (legacy)
+│   └── .env                        # Mongo URI, API keys, etc.
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── MintForm.js
+│   │   │   ├── NFTCard.js
+│   │   │   ├── Navbar.js
+│   │   │   ├── ConnectWallet.js    # MetaMask connection button
+│   │   │   ├── MintPreview.js      # NFT mint preview
+│   │   │   ├── CertificateRender.js # Certificate rendering
+│   │   │   ├── MintSuccessScreen.js # Mint success UI
+│   │   │   ├── CertSigBadge.js     # CertSig seal badge
+│   │   │   ├── CheckoutFlow.jsx    # Payment processing modal
+│   │   │   └── Web3IdentityDisclaimer.jsx # Web3 identity terms
+│   │   ├── pages/
+│   │   │   ├── Home.js
+│   │   │   ├── Mint.js
+│   │   │   ├── ViewNFT.js
+│   │   │   └── Export.js
+│   │   ├── services/               # Axios calls to backend
+│   │   │   ├── nftService.js
+│   │   │   └── exportService.js
+│   │   ├── web3/                   # MetaMask and blockchain helpers
+│   │   │   ├── contractConfig.js   # Contract address, ABI, network info
+│   │   │   ├── ethUtils.js         # Wallet connection, transactions
+│   │   │   └── hooks/
+│   │   │       └── useWallet.js    # React hook for wallet state
+│   │   └── App.js
+│   ├── Dockerfile
+│   ├── package.json
+│   └── tailwind.config.js
+├── shared/
+│   ├── docs/                       # Whitepapers, API specs, NFT metadata schemas
+│   ├── exports/                    # Exported NFTs as PDF/CSV/JSON
+│   ├── logos/
+│   │   └── elite-seal.svg          # CertSig Elite seal SVG
+│   └── contracts/
+│       └── KnowledgeNFT_abi.json   # Smart contract ABI
+├── nginx/
+│   └── default.conf                # Optional frontend/backend reverse proxy
+├── docker-compose.yml
+├── .env                            # API keys and configuration
+├── README.md                       # Comprehensive project documentation
+├── requirements.txt                # Python dependencies (legacy)
+└── .gitignore

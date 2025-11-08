@@ -1,0 +1,106 @@
+version: '3.8'
+
+services:
+  # Backend API Service
+  backend:
+    build:
+      context: ./alpha-mint-engine
+      dockerfile: Dockerfile
+    container_name: alphacertsig-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - FLASK_ENV=production
+      - PORT=8080
+    env_file:
+      - ./alpha-mint-engine/.env
+    volumes:
+      - ./alpha-mint-engine/logs:/app/logs
+      - ./alpha-mint-engine/config/encryption.key:/app/config/encryption.key:ro
+    depends_on:
+      - redis
+    networks:
+      - alphacertsig-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Frontend React Application
+  frontend:
+    build:
+      context: ./alpha-mint-engine/frontend
+      dockerfile: Dockerfile
+      target: production
+    container_name: alphacertsig-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+      - REACT_APP_BACKEND_URL=http://backend:8080
+      - REACT_APP_API_KEY=${API_KEY}
+    depends_on:
+      - backend
+    networks:
+      - alphacertsig-network
+    restart: unless-stopped
+
+  # Monitoring Dashboard
+  dashboard:
+    build:
+      context: ./alpha-mint-engine
+      dockerfile: Dockerfile.dashboard
+    container_name: alphacertsig-dashboard
+    ports:
+      - "5001:5001"
+    environment:
+      - FLASK_ENV=production
+      - DASHBOARD_PORT=5001
+    env_file:
+      - ./alpha-mint-engine/.env
+    volumes:
+      - ./alpha-mint-engine/logs:/app/logs:ro
+    depends_on:
+      - backend
+      - redis
+    networks:
+      - alphacertsig-network
+    restart: unless-stopped
+
+  # Redis for caching and rate limiting
+  redis:
+    image: redis:7-alpine
+    container_name: alphacertsig-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - alphacertsig-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # PostgreSQL for future data persistence (optional)
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: alphacertsig-postgres
+  #   environment:
+  #     POSTGRES_DB: alphacertsig
+  #     POSTGRES_USER: alphacertsig
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - alphacertsig-network
+  #   restart: unless-stopped
+
+volumes:
+  redis_data:
+  # postgres_data:
+
+networks:
+  alphacertsig-network:
+    driver: bridge
